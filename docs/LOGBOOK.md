@@ -146,3 +146,30 @@ Salinan baru dibuat dengan `git clone` branch `feature/system-engineering` ke fo
 Perintah `streamlit run app/app.py` dari akar repo menyalakan aplikasi di `http://127.0.0.1:8502`; endpoint `/_stcore/health` membalas `ok` dalam dua detik. Satu foto validasi `IMG_20231014_173555.jpg` melewati `read_photo()` dan `predict_photo()` menghasilkan dua prediksi, yaitu CNN Baseline Bacterial Leaf Blight 67,6% dan EfficientNetB0 Leaf Blast 98,3%, sama dengan angka audit.
 
 Unggahan lewat peramban belum diulang pada sesi ini, sehingga jalur unggah diperiksa lewat fungsi aplikasi yang sama. [PR #5](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/5) mengajukan branch ini ke `main` dengan ringkasan perubahan dan hasil uji di atas, dan poin 5 checklist ditutup.
+
+### 4 Desember 2026 — Panduan hasil dibuat lebih informatif
+
+Penilaian dari sudut pandang klien (petani pengguna HP di sawah) menunjukkan bagian **Gejala dan saran awal** sebelumnya hanya memuat ciri gejala dan ajakan menemui penyuluh. Tidak ada tingkat urgensi, penyebab, maupun langkah yang bisa dilakukan hari itu, sehingga teks belum membantu keputusan.
+
+`src/rice_guidance.py` diubah menjadi enam kelas dengan struktur baru: tingkat urgensi, ciri yang terlihat pada foto, penyebab (bakteri, jamur, atau bukan penyakit), 2–4 langkah hari ini, tanda kapan harus ke penyuluh, dan rujukan. Dosis dan bahan aktif tetap tidak dicantumkan; pengarahannya ke penyuluh atau label produk.
+
+`app/app.py` menampilkan urgensi dan penyebab langsung di kartu, sedangkan ciri, langkah, tanda eskalasi, dan sumber berada di bagian **Gejala dan saran awal** yang bisa dibuka. `app/styles.css` mendapat gaya untuk lencana urgensi, baris penyebab, daftar langkah, dan baris sumber.
+
+Pemeriksaan: keenam entri lolos validasi field dan `py_compile` untuk `app/app.py`, `src/rice_guidance.py`, dan `src/inference/rice.py`. Pratinjau kartu dengan CSS aplikasi diperiksa pada lebar 1280 px dan 360 px; dua kolom tetap sejajar di desktop dan menumpuk tanpa gulir horizontal di layar sempit. Penilaian ini belum diuji ke petani atau penyuluh sungguhan.
+
+Catatan operasional: karena `app/app.py` mengimpor paket `src/`, perubahan pada `src/*.py` tidak terbaca oleh proses Streamlit yang sedang berjalan meskipun skrip utama ikut dimuat ulang. Jalankan ulang `streamlit run app/app.py` setelah mengubah berkas di `src/`. Gejalanya terlihat sebagai `AttributeError` pada field `Guidance` yang baru.
+
+Istilah "penyuluh" pada teks aplikasi dan README diganti "petugas pertanian" agar lebih umum dan mencakup PPL, mantri tani, maupun petugas dinas. Entri logbook sebelumnya dibiarkan apa adanya sebagai riwayat.
+
+### 4 Desember 2026 — Lencana urgensi dibuat sadar-keyakinan
+
+Bentuk kartu disusun lebih dulu sebagai pratinjau HTML dengan CSS aplikasi, menampilkan tiga keadaan: versi lama, model berbeda, dan model sepakat dengan skor tinggi. Keputusan setelah membaca sebagai pengguna:
+
+- Lencana urgensi kelas hanya tampil bila kedua model sepakat dan skor terendah ≥ 80% (`CONFIDENT_SCORE` di `app/app.py`). Selain itu lencana menjadi "Perlu dipastikan dulu" berwarna netral. Alasannya: "Perlu ditangani 1–2 hari ini" pada dua prediksi yang bertentangan mendorong petani menyemprot terlalu cepat, padahal pesan di atasnya justru meminta memastikan dulu.
+- Pesan amber menyebut sumber keraguan, misalnya "skor CNN Baseline masih 65,3%", lalu "Pastikan terlebih dahulu: cocokkan ciri di bawah dengan daun Anda sebelum bertindak." Bila model sepakat tetapi skor rendah, judulnya "Keyakinan model rendah".
+- Ciri gejala (`sign`) naik ke luar dropdown sebagai baris "Cocokkan dengan daun Anda", agar bisa dipakai memutuskan sebelum membuka detail.
+- Eskalasi menyebut tujuan yang bisa didatangi: "Temui pihak terkait (petugas pertanian, kader, atau ketua kelompok tani) jika:", ditambah "Bawa 2–3 daun bergejala di dalam kantong plastik."
+- Baris keselamatan "Saat menyemprot: pakai masker dan sarung tangan, ikuti petunjuk label, jangan mencampur obat sendiri." muncul pada kelas berpenyebab jamur.
+- Istilah "kurang hara" menjadi "kurang pupuk" dan "leher malai" menjadi "tangkai malai".
+
+Baris keselamatan "Saat menyemprot: …" dihapus pada hari yang sama setelah ditinjau ulang: pada Hawar pelepah baris itu muncul padahal saran kelasnya tidak menyebut penyemprotan sama sekali, sehingga terasa menempel tanpa alasan. Keselamatan penyemprotan dibiarkan dibahas lewat label produk dan pihak terkait.

@@ -29,7 +29,7 @@ Setiap anggota menulis bagian laporan yang sesuai dengan pekerjaannya. Semua ang
 - **Evaluasi:** minimal 3 seed; Accuracy, Precision, Recall, F1; confusion matrix; studi ablasi; dan Grad-CAM.
 - **Prototipe:** Streamlit untuk mengunggah gambar, melihat prediksi dan confidence, serta membaca informasi penanganan yang telah dirujuk.
 
-> Prediksi prototipe membantu pemeriksaan awal. Konfirmasikan gejala dengan penyuluh sebelum memilih tindakan penanganan.
+> Prediksi prototipe membantu pemeriksaan awal. Konfirmasikan gejala dengan petugas pertanian sebelum memilih tindakan penanganan.
 
 ## Struktur repository
 

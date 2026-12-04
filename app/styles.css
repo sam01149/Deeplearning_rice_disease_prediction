@@ -127,6 +127,58 @@
 .padi-detail summary { padding-block: 0.65rem; cursor: pointer; font-weight: 600; }
 .padi-detail a { display: inline-flex; align-items: center; text-underline-offset: 3px; }
 .padi-detail p { margin: 0.1rem 0 0; }
+
+.padi-urgency {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: var(--padi-pale);
+  color: var(--padi-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.padi-urgency.is-uncertain { background: #eceeec; color: #46524a; }
+
+.padi-sign {
+  margin: 0.45rem 0 0;
+  font-size: 0.925rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.padi-sign strong { color: var(--padi-ink); font-weight: 600; }
+
+.padi-cause {
+  margin: 0.42rem 0 0;
+  color: var(--padi-muted);
+  font-size: 0.925rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.padi-cause strong { color: var(--padi-ink); font-weight: 600; }
+
+.padi-steps-title { margin-top: 0.55rem !important; }
+.padi-steps { margin: 0.22rem 0 0; padding-left: 1.15rem; }
+.padi-steps li { margin-top: 0.18rem; }
+.padi-escalate { margin-top: 0.6rem !important; }
+
+.padi-detail .padi-bring {
+  margin-top: 0.28rem;
+  color: var(--padi-muted);
+  font-size: 0.925rem;
+}
+
+.padi-source {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem !important;
+  color: var(--padi-muted);
+  font-size: 0.9rem;
+}
 .padi-detail :focus-visible { outline: 2px solid #276a4a; outline-offset: 3px; }
 
 @media (max-width: 48rem) {
