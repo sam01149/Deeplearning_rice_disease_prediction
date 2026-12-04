@@ -58,22 +58,41 @@ def show_error(message):
     st.html(f'<div class="padi-error" role="alert">{escape(message)}</div>')
 
 
-def model_result(model_name: str, prediction: Prediction) -> str:
+CONFIDENT_SCORE = 0.80
+ESCALATE_LABEL = "Temui pihak terkait (petugas pertanian, kader, atau ketua kelompok tani) jika:"
+
+
+def format_score(score: float) -> str:
+    return f"{score * 100:.1f}".replace(".", ",")
+
+
+def model_result(model_name: str, prediction: Prediction, uncertain: bool) -> str:
     guidance = GUIDANCE[prediction.label]
     label = escape(guidance.label)
-    score = f"{prediction.score * 100:.1f}".replace(".", ",")
+    score = format_score(prediction.score)
+    steps = "".join(f"<li>{escape(step)}</li>" for step in guidance.steps)
+    badge_text = "Perlu dipastikan dulu" if uncertain else escape(guidance.urgency)
+    badge_class = "padi-urgency is-uncertain" if uncertain else "padi-urgency"
     return f"""
       <section class="padi-model" aria-label="{model_name}">
         <p class="padi-model-name">{model_name}</p>
         <h3>{label}</h3>
         <p class="padi-score">{score}%</p>
         <p class="padi-score-label">Skor model</p>
+        <p class="{badge_class}">{badge_text}</p>
+        <p class="padi-sign"><strong>Cocokkan dengan daun Anda:</strong> {escape(guidance.sign)}</p>
+        <p class="padi-cause"><strong>{escape(guidance.cause)}</strong> · {escape(guidance.cause_note)}</p>
         <details class="padi-detail">
           <summary>Gejala dan saran awal</summary>
-          <p>{escape(guidance.note)}</p>
-          <a href="{escape(guidance.source_url)}" target="_blank" rel="noopener noreferrer">
-            {escape(guidance.source_name)}
-          </a>
+          <p class="padi-steps-title"><strong>Langkah hari ini</strong></p>
+          <ol class="padi-steps">{steps}</ol>
+          <p class="padi-escalate"><strong>{ESCALATE_LABEL}</strong> {escape(guidance.escalate)}</p>
+          <p class="padi-bring">Bawa 2–3 daun bergejala di dalam kantong plastik.</p>
+          <p class="padi-source"><span>Sumber</span>
+            <a href="{escape(guidance.source_url)}" target="_blank" rel="noopener noreferrer">
+              {escape(guidance.source_name)}
+            </a>
+          </p>
         </details>
       </section>
     """
@@ -81,17 +100,30 @@ def model_result(model_name: str, prediction: Prediction) -> str:
 
 def show_results(predictions: tuple[Prediction, Prediction]):
     cnn, efficientnet = predictions
-    if cnn.label != efficientnet.label:
-        st.html("""
+    models = (("CNN Baseline", cnn), ("EfficientNetB0", efficientnet))
+    weakest_name, weakest = min(models, key=lambda item: item[1].score)
+    agree = cnn.label == efficientnet.label
+    certain = agree and weakest.score >= CONFIDENT_SCORE
+    if not certain:
+        if agree:
+            heading = "Keyakinan model rendah"
+            lead = (f"Kedua model sepakat pada {escape(GUIDANCE[cnn.label].label)}, "
+                    f"tetapi skor terendah baru {format_score(weakest.score)}%.")
+        else:
+            heading = "Prediksi berbeda"
+            lead = ("Kedua model menunjuk penyakit yang berbeda dan skor "
+                    f"{weakest_name} masih {format_score(weakest.score)}%.")
+        st.html(f"""
           <div class="padi-notice" role="status">
-            <strong>Prediksi berbeda</strong>
-            <p>Cek gejala pada daun atau konsultasikan dengan penyuluh sebelum menentukan penanganan.</p>
+            <strong>{heading}</strong>
+            <p>{lead} Pastikan terlebih dahulu: cocokkan ciri di bawah dengan daun Anda
+               sebelum bertindak.</p>
           </div>
         """)
     st.html(f"""
       <div class="padi-models" aria-label="Perbandingan prediksi">
-        {model_result("CNN Baseline", cnn)}
-        {model_result("EfficientNetB0", efficientnet)}
+        {model_result("CNN Baseline", cnn, not certain)}
+        {model_result("EfficientNetB0", efficientnet, not certain)}
       </div>
     """)
     st.html('<p class="padi-explain">Skor berlaku untuk prediksi pada foto ini. '
