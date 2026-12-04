@@ -65,13 +65,13 @@ Notebook evaluasi `04_evaluation_and_gradcam.ipynb` merupakan lokasi yang direnc
 
 ## Menjalankan aplikasi
 
-Gunakan Python 3.13 seperti pada lingkungan uji. Letakkan tiga artefak seed 42 dari tim model di folder `models/` dengan nama berikut.
+Gunakan Python 3.13 seperti pada lingkungan uji. Unduh tiga artefak seed 42 dari [rilis model v1](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/tag/model-artifacts-v1), lalu letakkan di folder `models/` dengan nama berikut.
 
 | Berkas | Fungsi |
 |---|---|
-| `cnn_baseline.keras` | Bobot CNN Baseline. |
-| `efficientnet_b0_seed42.keras` | Bobot EfficientNetB0. |
-| `class_labels.json` | Pemetaan enam label untuk kedua model. |
+| [`cnn_baseline.keras`](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/download/model-artifacts-v1/cnn_baseline.keras) | Bobot CNN Baseline. |
+| [`efficientnet_b0_seed42.keras`](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/download/model-artifacts-v1/efficientnet_b0_seed42.keras) | Bobot EfficientNetB0. |
+| [`class_labels.json`](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/download/model-artifacts-v1/class_labels.json) | Pemetaan enam label untuk kedua model. |
 
 Jalankan perintah dari direktori akar repo.
 
