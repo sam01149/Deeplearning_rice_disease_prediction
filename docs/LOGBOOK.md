@@ -187,3 +187,7 @@ Verifikasi pengumpulan diulang dari clone baru branch publik `main` pada `d0f676
 Branch `deploy/streamlit-cloud` memakai `app/cloud.py` sebagai entrypoint dengan Python 3.13. Aplikasi mengambil ketiga artefak dari rilis publik `model-artifacts-v1` ketika inferensi pertama diminta. Setiap unduhan diverifikasi ukuran dan SHA-256 sebelum masuk cache sementara. Jalur lokal tetap memakai `app/app.py` dan berkas pada `models/`.
 
 Uji persiapan membuka entrypoint, menolak hash yang tidak cocok, mengunduh artefak ke cache kosong, dan memastikan cache dipakai ulang. Foto validasi yang sama menghasilkan skor yang diharapkan, yaitu CNN 67,6% dan EfficientNetB0 98,3%.
+
+### 4 Desember 2026 — Perbaikan dependensi Streamlit Cloud
+
+Deployment menggunakan Python 3.14.10. Instalasi awal berhenti karena TensorFlow 2.21.0 tidak menyediakan wheel CPython 3.14. `requirements.txt` kini memilih TensorFlow 2.22.0 pada Python 3.14 dan mempertahankan TensorFlow 2.21.0 pada Python 3.13. Resolusi dependensi Python 3.14 untuk Linux x86_64 berhasil memilih TensorFlow 2.22.0.

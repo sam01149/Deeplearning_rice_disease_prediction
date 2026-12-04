@@ -92,7 +92,7 @@ Kedua kolom menampilkan prediksi dan skor model untuk foto tersebut. Bagian **Ge
 
 ### Streamlit Community Cloud
 
-Pilih `app/cloud.py` sebagai **Main file path** dan Python 3.13 di **Advanced settings**. Ketika pengguna pertama kali membandingkan model, aplikasi mengambil ketiga berkas dari GitHub Release `model-artifacts-v1`, memverifikasi SHA-256, dan menyimpannya di direktori sementara layanan. Proses ini dapat diulang setelah server dimulai ulang.
+Pilih `app/cloud.py` sebagai **Main file path**. Deployment mendukung Python 3.13 dan 3.14. `requirements.txt` memilih TensorFlow 2.21 untuk Python 3.13 dan TensorFlow 2.22 untuk Python 3.14. Ketika pengguna pertama kali membandingkan model, aplikasi mengambil ketiga berkas dari GitHub Release `model-artifacts-v1`, memverifikasi SHA-256, dan menyimpannya di direktori sementara layanan. Proses ini dapat diulang setelah server dimulai ulang.
 
 ## Reproduksibilitas dan kolaborasi
 
