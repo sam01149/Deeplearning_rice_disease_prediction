@@ -191,3 +191,5 @@ Uji persiapan membuka entrypoint, menolak hash yang tidak cocok, mengunduh artef
 ### 4 Desember 2026 — Perbaikan dependensi Streamlit Cloud
 
 Deployment menggunakan Python 3.14.10. Instalasi awal berhenti karena TensorFlow 2.21.0 tidak menyediakan wheel CPython 3.14. `requirements.txt` kini memilih TensorFlow 2.22.0 pada Python 3.14 dan mempertahankan TensorFlow 2.21.0 pada Python 3.13. Resolusi dependensi Python 3.14 untuk Linux x86_64 berhasil memilih TensorFlow 2.22.0.
+
+Uji instalasi pada Python 3.14 juga menemukan impor yang ambigu di `app/cloud.py`. Entrypoint sekarang memuat `app.app` sebagai paket, dan `AppTest` berhasil membuka aplikasi dari lingkungan yang baru.
