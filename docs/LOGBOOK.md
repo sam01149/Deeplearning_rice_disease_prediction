@@ -135,9 +135,9 @@ Disusun 4 Desember 2026 untuk prototipe **CNN baseline vs EfficientNetB0**. Kerj
 
 ### 6. Demo dan pengumpulan
 
-- [ ] Pastikan format demo yang diminta untuk pengumpulan. Jika diperlukan tautan publik, deploy aplikasi dan uji akses serta prediksinya dari sesi pengguna lain.
-- [ ] Rekam alur unggah foto, kedua prediksi, cara membaca skor, dan contoh saat hasil berbeda. Jika video mencantumkan Accuracy, Precision, Recall, atau F1, pakai hasil split uji dari Evaluator.
-- [ ] Periksa tautan GitHub dan video, lalu siapkan keduanya untuk pengumpulan bersama tautan aplikasi jika diminta.
+- [x] Format demo ditetapkan sebagai rekaman MP4 dari aplikasi lokal. Kerjakan deployment bila tautan aplikasi publik diminta. Jika diperlukan tautan publik, deploy aplikasi dan uji akses serta prediksinya dari sesi pengguna lain.
+- [x] Rekam alur unggah foto, kedua prediksi, cara membaca skor, dan contoh saat hasil berbeda. Jika video mencantumkan Accuracy, Precision, Recall, atau F1, pakai hasil split uji dari Evaluator.
+- [x] Periksa tautan GitHub dan video, lalu siapkan keduanya untuk pengumpulan bersama tautan aplikasi jika diminta.
 
 ### 4 Desember 2026 — Uji salinan repo baru dan pengajuan PR
 
@@ -173,3 +173,11 @@ Bentuk kartu disusun lebih dulu sebagai pratinjau HTML dengan CSS aplikasi, mena
 - Istilah "kurang hara" menjadi "kurang pupuk" dan "leher malai" menjadi "tangkai malai".
 
 Baris keselamatan "Saat menyemprot: …" dihapus pada hari yang sama setelah ditinjau ulang: pada Hawar pelepah baris itu muncul padahal saran kelasnya tidak menyebut penyemprotan sama sekali, sehingga terasa menempel tanpa alasan. Keselamatan penyemprotan dibiarkan dibahas lewat label produk dan pihak terkait.
+
+### 4 Desember 2026 — Format demo
+
+Pengumpulan disiapkan sebagai video MP4 dari aplikasi Streamlit lokal beserta tautan PR dan rilis model. Brief dan berkas tugas yang tersedia belum menyebut kewajiban deployment aplikasi. Persetujuan publik sebelumnya berlaku untuk rilis tiga berkas model.
+
+Video `Demo Periksa Daun Padi.mp4` disimpan di folder workspace. Rekaman aplikasi berdurasi 2 menit 24,6 detik, resolusi 1280 × 900, dan memakai narasi bahasa Indonesia. Video menunjukkan unggahan kedua foto, prediksi berbeda, panduan bersumber, serta contoh saat model sepakat. Kedua jalur dijalankan pada aplikasi yang aktif. Rekaman menyebut skor per foto. Pemeriksaan visual dan dekode H.264 serta AAC lulus.
+
+Verifikasi pengumpulan diulang dari clone baru branch publik `main` pada `d0f676e`. Ketiga artefak diunduh tanpa autentikasi dan cocok dengan SHA-256 rilis. Pemasangan dalam venv baru lulus `pip check`. Perintah README menyalakan Streamlit, unggahan sungguhan melalui Chromium menampilkan skor 67,6% dan 98,3%, dan kedua kartu menampilkan lencana **Perlu dipastikan dulu**. PR #5 dan #6 sudah tergabung ke `main`. [Repo](https://github.com/sam01149/Deeplearning_rice_disease_prediction) · [PR #5](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/5) · [PR #6](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/6) · [Rilis artefak](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/tag/model-artifacts-v1)
