@@ -1,0 +1,143 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("app/static/source-sans-3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --padi-green: #204d37;
+  --padi-pale: #e6ede2;
+  --padi-ink: #1c2c21;
+  --padi-muted: #526154;
+  --padi-line: #cdd7c9;
+  --padi-warn-bg: #f9eedf;
+  --padi-warn-text: #754914;
+  --padi-error-bg: #fbefeb;
+  --padi-error-text: #8c342d;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stAppViewContainer"] button,
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3 {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+.stMainBlockContainer {
+  max-width: 72rem;
+  padding: 2.4rem clamp(1rem, 4.6vw, 3.5rem) 3rem;
+}
+
+.padi-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.5rem clamp(1rem, 3vw, 1.5rem);
+  background: var(--padi-green);
+  color: white;
+}
+
+.padi-masthead strong, .padi-masthead a {
+  color: white;
+  font-size: 0.9rem;
+}
+
+.padi-masthead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 3px;
+}
+
+.padi-intro h1 {
+  margin: 0;
+  padding: 0.7rem 0 0;
+  color: var(--padi-ink);
+  font-size: clamp(2.125rem, 4.5vw, 3.125rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.padi-intro p {
+  max-width: 56ch;
+  margin: 0.55rem 0 0.7rem;
+  color: var(--padi-muted);
+}
+
+.st-key-photo_panel, .st-key-results_panel {
+  background: white;
+  border-radius: 8px;
+}
+
+.padi-panel-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.28rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.st-key-photo_preview [data-testid="stImage"] img {
+  width: 100%;
+  height: clamp(12rem, 25vw, 17rem);
+  object-fit: contain;
+  border-radius: 5px;
+  background: var(--padi-pale);
+}
+
+.st-key-workspace button { min-height: 44px; }
+
+.st-key-workspace button:focus-visible, .padi-masthead a:focus-visible {
+  outline: 2px solid #276a4a;
+  outline-offset: 3px;
+}
+
+.padi-masthead a:focus-visible { outline-color: white; }
+
+.padi-notice, .padi-error {
+  padding: 0.72rem 0.85rem;
+  border-radius: 5px;
+}
+
+.padi-notice { color: var(--padi-warn-text); background: var(--padi-warn-bg); }
+.padi-error { color: var(--padi-error-text); background: var(--padi-error-bg); }
+.padi-notice p { margin: 0.2rem 0 0; }
+
+.padi-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--padi-line);
+}
+
+.padi-model { min-width: 0; padding: 0.85rem 0.9rem 0.85rem 0; }
+.padi-model + .padi-model { padding-inline: 0.9rem 0; border-inline-start: 1px solid var(--padi-line); }
+.padi-model-name, .padi-score-label, .padi-explain { color: var(--padi-muted); }
+.padi-model-name { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.padi-model h3 { min-height: 2.55em; margin: 0.18rem 0 0; padding: 0; font-size: 1.27rem; }
+.padi-score { margin: 0.32rem 0 0; font-size: 2.55rem; line-height: 1.07; font-weight: 600; font-variant-numeric: tabular-nums; }
+.padi-score-label, .padi-explain { margin: 0; font-size: 0.925rem; }
+.padi-detail { margin-top: 0.45rem; font-size: 0.925rem; }
+.padi-detail summary, .padi-detail a { min-height: 44px; color: var(--padi-green); }
+.padi-detail summary { padding-block: 0.65rem; cursor: pointer; font-weight: 600; }
+.padi-detail a { display: inline-flex; align-items: center; text-underline-offset: 3px; }
+.padi-detail p { margin: 0.1rem 0 0; }
+.padi-detail :focus-visible { outline: 2px solid #276a4a; outline-offset: 3px; }
+
+@media (max-width: 48rem) {
+  .st-key-workspace [data-testid="stHorizontalBlock"] { flex-direction: column; }
+  .st-key-workspace [data-testid="stColumn"] { width: 100% !important; flex: 1 1 auto !important; }
+  .st-key-photo_preview [data-testid="stImage"] img { height: clamp(12rem, 45vw, 16rem); }
+}
+
+@media (max-width: 35rem) {
+  .padi-models { grid-template-columns: minmax(0, 1fr); }
+  .padi-model, .padi-model + .padi-model { padding-inline: 0; }
+  .padi-model + .padi-model { border-inline-start: 0; border-top: 1px solid var(--padi-line); }
+  .padi-model h3 { min-height: 0; }
+}

@@ -17,9 +17,8 @@ Setiap anggota menulis bagian laporan yang sesuai dengan pekerjaannya. Semua ang
 ## Dataset
 
 - Sumber: [Rice Disease Dataset di Kaggle](https://www.kaggle.com/datasets/anshulm257/rice-disease-dataset)
-- Rencana awal menggunakan 3.829 gambar dan 6 kelas; verifikasi jumlah gambar dan nama kelas setelah dataset diunduh.
-- Rencana split: 70% train, 15% validasi, dan 15% test. Gunakan split yang sama untuk kedua model. Data test tidak digunakan untuk memilih model atau hyperparameter.
-- Simpan data lokal di `data/raw/`. Dataset tidak disertakan di GitHub; ikuti ketentuan lisensi dan syarat penggunaan Kaggle. Lihat [data/README.md](data/README.md).
+- Data yang dipakai kedua model tercatat di [`data/splits.csv`](data/splits.csv). Ada 1.712 gambar dari 6 kelas, terdiri dari 1.435 latih, 140 validasi, dan 137 uji.
+- Data olahan untuk eksperimen tersedia di `data/processed/rice_256/`. Simpan unduhan asli Kaggle di `data/raw/`. Lihat [panduan dataset](data/README.md).
 
 ## Metode yang direncanakan
 
@@ -30,18 +29,19 @@ Setiap anggota menulis bagian laporan yang sesuai dengan pekerjaannya. Semua ang
 - **Evaluasi:** minimal 3 seed; Accuracy, Precision, Recall, F1; confusion matrix; studi ablasi; dan Grad-CAM.
 - **Prototipe:** Streamlit untuk mengunggah gambar, melihat prediksi dan confidence, serta membaca informasi penanganan yang telah dirujuk.
 
-> Nama kelas, parameter eksperimen, hasil metrik, dan informasi penanganan akan diisi setelah diverifikasi. Prediksi prototipe adalah alat bantu awal, bukan pengganti diagnosis penyuluh.
+> Prediksi prototipe membantu pemeriksaan awal. Konfirmasikan gejala dengan penyuluh sebelum memilih tindakan penanganan.
 
 ## Struktur repository
 
 ```text
 .
 ├── app/
-│   └── app.py
+│   ├── app.py               # antarmuka Periksa daun padi
+│   └── static/              # font lokal untuk demo
 ├── data/
 │   ├── README.md
 │   ├── raw/                 # data Kaggle lokal; tidak di-commit
-│   └── processed/           # hasil preprocessing lokal; tidak di-commit
+│   └── processed/rice_256/  # citra olahan untuk eksperimen
 ├── docs/                    # catatan desain dan dokumentasi
 ├── models/                  # model terlatih lokal; tidak di-commit
 ├── notebooks/
@@ -61,11 +61,19 @@ Setiap anggota menulis bagian laporan yang sesuai dengan pekerjaannya. Semua ang
 └── requirements.txt
 ```
 
-File notebook dan modul pada struktur di atas adalah rancangan lokasi kerja; tambahkan implementasinya saat tersedia.
+Notebook evaluasi `04_evaluation_and_gradcam.ipynb` merupakan lokasi yang direncanakan untuk hasil Evaluator.
 
 ## Menjalankan aplikasi
 
-Setelah dependensi, aplikasi, dan berkas model disiapkan:
+Gunakan Python 3.13 seperti pada lingkungan uji. Unduh tiga artefak seed 42 dari [rilis model v1](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/tag/model-artifacts-v1), lalu letakkan di folder `models/` dengan nama berikut.
+
+| Berkas | Fungsi |
+|---|---|
+| [`cnn_baseline.keras`](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/download/model-artifacts-v1/cnn_baseline.keras) | Bobot CNN Baseline. |
+| [`efficientnet_b0_seed42.keras`](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/download/model-artifacts-v1/efficientnet_b0_seed42.keras) | Bobot EfficientNetB0. |
+| [`class_labels.json`](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/download/model-artifacts-v1/class_labels.json) | Pemetaan enam label untuk kedua model. |
+
+Jalankan perintah dari direktori akar repo.
 
 ```bash
 python -m venv .venv
@@ -74,9 +82,13 @@ python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
 
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 streamlit run app/app.py
 ```
+
+Buka alamat lokal yang dicetak Streamlit, pilih satu foto JPG atau PNG maksimal 10 MB, lalu pilih **Bandingkan model**. Untuk mencoba kasus saat prediksi berbeda, gunakan gambar [`IMG_20231014_173555.jpg`](data/processed/rice_256/Bacterial%20Leaf%20Blight/IMG_20231014_173555.jpg) dari split validasi.
+
+Kedua kolom menampilkan prediksi dan skor model untuk foto tersebut. Bagian **Gejala dan saran awal** berisi panduan pemeriksaan dan rujukan per prediksi.
 
 ## Reproduksibilitas dan kolaborasi
 
