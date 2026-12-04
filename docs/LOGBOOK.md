@@ -131,7 +131,7 @@ Disusun 4 Desember 2026 untuk prototipe **CNN baseline vs EfficientNetB0**. Kerj
 ### 5. GitHub dan panduan menjalankan
 
 - [x] Buat `requirements.txt` berdasarkan lingkungan yang lulus uji. Perbarui `README.md` dengan langkah instalasi, tautan unduh bobot versi tetap dengan akses hanya-baca, nama berkas, lokasi `models/`, dan perintah `streamlit run app/app.py`.
-- [ ] Dari salinan repo baru, ikuti README sampai satu unggahan menghasilkan dua prediksi. Ajukan PR System Engineering dengan ringkasan perubahan dan hasil uji.
+- [x] Dari salinan repo baru, ikuti README sampai satu unggahan menghasilkan dua prediksi. PR System Engineering diajukan dengan ringkasan perubahan dan hasil uji. [PR #5](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/5)
 
 ### 6. Demo dan pengumpulan
 
@@ -145,4 +145,4 @@ Salinan baru dibuat dengan `git clone` branch `feature/system-engineering` ke fo
 
 Perintah `streamlit run app/app.py` dari akar repo menyalakan aplikasi di `http://127.0.0.1:8502`; endpoint `/_stcore/health` membalas `ok` dalam dua detik. Satu foto validasi `IMG_20231014_173555.jpg` melewati `read_photo()` dan `predict_photo()` menghasilkan dua prediksi, yaitu CNN Baseline Bacterial Leaf Blight 67,6% dan EfficientNetB0 Leaf Blast 98,3%, sama dengan angka audit.
 
-Unggahan lewat peramban belum diulang pada sesi ini, sehingga jalur unggah diperiksa lewat fungsi aplikasi yang sama. PR System Engineering diajukan ke `main` dengan ringkasan perubahan dan hasil uji di atas, dan poin 5 checklist ditutup setelah PR terbuka.
+Unggahan lewat peramban belum diulang pada sesi ini, sehingga jalur unggah diperiksa lewat fungsi aplikasi yang sama. [PR #5](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/5) mengajukan branch ini ke `main` dengan ringkasan perubahan dan hasil uji di atas, dan poin 5 checklist ditutup.
