@@ -25,6 +25,7 @@ from src.inference.rice import (
     PredictionError,
     load_models,
 )
+from src.inference.release import prepare_release
 from src.rice_guidance import GUIDANCE
 
 
@@ -33,8 +34,12 @@ def cached_models(directory: Path, revisions: tuple):
     return load_models(directory)
 
 
-def predict_photo(photo: Image.Image) -> tuple[Prediction, Prediction]:
-    paths = [MODEL_DIR / name for name in (*MODEL_FILES, LABEL_FILE)]
+def predict_photo(
+    photo: Image.Image, directory: Path = MODEL_DIR, *, download_models: bool = False
+) -> tuple[Prediction, Prediction]:
+    if download_models:
+        prepare_release(directory)
+    paths = [directory / name for name in (*MODEL_FILES, LABEL_FILE)]
     missing = [path.name for path in paths if not path.is_file()]
     if missing:
         raise ModelArtifactError("Berkas model belum tersedia: " + ", ".join(missing))
@@ -42,7 +47,7 @@ def predict_photo(photo: Image.Image) -> tuple[Prediction, Prediction]:
         revisions = tuple((info.st_mtime_ns, info.st_size) for info in (p.stat() for p in paths))
     except OSError as exc:
         raise ModelArtifactError("Berkas model tidak dapat diakses.") from exc
-    return cached_models(MODEL_DIR, revisions).predict(photo)
+    return cached_models(directory, revisions).predict(photo)
 
 
 def read_photo(upload) -> Image.Image:
@@ -130,7 +135,7 @@ def show_results(predictions: tuple[Prediction, Prediction]):
             'Akurasi tiap model dihitung terpisah pada data uji.</p>')
 
 
-def main():
+def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
     st.set_page_config(page_title="Periksa daun padi", layout="wide")
     st.html(APP_DIR / "styles.css")
     st.html("""
@@ -179,11 +184,16 @@ def main():
             st.session_state.pop("leaf_comparison", None)
             previous = None
             try:
-                with st.spinner("Sedang membandingkan kedua model…"):
-                    previous = (digest, predict_photo(photo))
+                status = (
+                    "Sedang menyiapkan model dan membandingkan hasil…"
+                    if download_models else "Sedang membandingkan kedua model…"
+                )
+                with st.spinner(status):
+                    previous = (digest, predict_photo(photo, directory, download_models=download_models))
                 st.session_state["leaf_comparison"] = previous
             except ModelArtifactError as exc:
-                show_error(f"{exc} Ikuti petunjuk model di README, lalu coba lagi.")
+                action = "Coba lagi sebentar lagi." if download_models else "Ikuti petunjuk model di README, lalu coba lagi."
+                show_error(f"{exc} {action}")
             except PredictionError as exc:
                 show_error(str(exc))
         if previous is not None:

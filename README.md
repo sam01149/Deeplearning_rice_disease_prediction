@@ -90,6 +90,10 @@ Buka alamat lokal yang dicetak Streamlit, pilih satu foto JPG atau PNG maksimal 
 
 Kedua kolom menampilkan prediksi dan skor model untuk foto tersebut. Bagian **Gejala dan saran awal** berisi panduan pemeriksaan dan rujukan per prediksi.
 
+### Streamlit Community Cloud
+
+Pilih `app/cloud.py` sebagai **Main file path** dan Python 3.13 di **Advanced settings**. Ketika pengguna pertama kali membandingkan model, aplikasi mengambil ketiga berkas dari GitHub Release `model-artifacts-v1`, memverifikasi SHA-256, dan menyimpannya di direktori sementara layanan. Proses ini dapat diulang setelah server dimulai ulang.
+
 ## Reproduksibilitas dan kolaborasi
 
 - Catat seed, versi library, hyperparameter, dan hasil setiap run.
