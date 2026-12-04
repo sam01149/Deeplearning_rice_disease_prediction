@@ -135,9 +135,10 @@ Disusun 4 Desember 2026 untuk prototipe **CNN baseline vs EfficientNetB0**. Kerj
 
 ### 6. Demo dan pengumpulan
 
-- [x] Format demo ditetapkan sebagai rekaman MP4 dari aplikasi lokal. Kerjakan deployment bila tautan aplikasi publik diminta. Jika diperlukan tautan publik, deploy aplikasi dan uji akses serta prediksinya dari sesi pengguna lain.
-- [x] Rekam alur unggah foto, kedua prediksi, cara membaca skor, dan contoh saat hasil berbeda. Jika video mencantumkan Accuracy, Precision, Recall, atau F1, pakai hasil split uji dari Evaluator.
-- [x] Periksa tautan GitHub dan video, lalu siapkan keduanya untuk pengumpulan bersama tautan aplikasi jika diminta.
+- [x] Siapkan video demo MP4 dari aplikasi lokal.
+- [x] Rekam unggahan foto, kedua prediksi, cara membaca skor, dan contoh saat hasil berbeda.
+- [x] Periksa tautan GitHub dan berkas video untuk pengumpulan.
+- [ ] Uji tautan publik Streamlit Community Cloud tanpa login dan jalankan satu foto validasi sampai kedua prediksi tampil.
 
 ### 4 Desember 2026 — Uji salinan repo baru dan pengajuan PR
 
@@ -184,6 +185,6 @@ Verifikasi pengumpulan diulang dari clone baru branch publik `main` pada `d0f676
 
 ### 4 Desember 2026 — Persiapan Streamlit Community Cloud
 
-Branch `deploy/streamlit-cloud` memakai `app/cloud.py` sebagai entrypoint dengan Python 3.13. Aplikasi mengambil ketiga artefak dari rilis publik `model-artifacts-v1` ketika inferensi pertama diminta. Setiap unduhan diverifikasi ukuran dan SHA-256 sebelum masuk cache sementara. Jalur lokal tetap memakai `app/app.py` dan berkas pada `models/`.
+Persiapan deployment digabung ke `main` melalui PR #7. Konfigurasi Community Cloud memakai `app/cloud.py` dan Python 3.13. Saat inferensi pertama, aplikasi mengambil ketiga artefak dari rilis publik `model-artifacts-v1` dan memeriksa ukuran serta SHA-256 sebelum menyimpannya di cache sementara. Untuk menjalankan aplikasi secara lokal, gunakan `app/app.py` dan simpan artefak di `models/`. [PR #7](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/7)
 
 Uji persiapan membuka entrypoint, menolak hash yang tidak cocok, mengunduh artefak ke cache kosong, dan memastikan cache dipakai ulang. Foto validasi yang sama menghasilkan skor yang diharapkan, yaitu CNN 67,6% dan EfficientNetB0 98,3%.
