@@ -3,10 +3,18 @@
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+import sys
 import warnings
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 import streamlit as st
+
+
+APP_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = str(APP_DIR.parent)
+# The installed Streamlit launcher adds app/, so make the shared src/ package discoverable.
+if PROJECT_DIR not in sys.path:
+    sys.path.insert(0, PROJECT_DIR)
 
 from src.inference.rice import (
     LABEL_FILE,
@@ -18,9 +26,6 @@ from src.inference.rice import (
     load_models,
 )
 from src.rice_guidance import GUIDANCE
-
-
-APP_DIR = Path(__file__).resolve().parent
 
 
 @st.cache_resource(show_spinner=False)
