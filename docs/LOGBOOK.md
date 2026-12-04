@@ -181,3 +181,9 @@ Pengumpulan disiapkan sebagai video MP4 dari aplikasi Streamlit lokal beserta ta
 Video `Demo Periksa Daun Padi.mp4` disimpan di folder workspace. Rekaman aplikasi berdurasi 2 menit 24,6 detik, resolusi 1280 × 900, dan memakai narasi bahasa Indonesia. Video menunjukkan unggahan kedua foto, prediksi berbeda, panduan bersumber, serta contoh saat model sepakat. Kedua jalur dijalankan pada aplikasi yang aktif. Rekaman menyebut skor per foto. Pemeriksaan visual dan dekode H.264 serta AAC lulus.
 
 Verifikasi pengumpulan diulang dari clone baru branch publik `main` pada `d0f676e`. Ketiga artefak diunduh tanpa autentikasi dan cocok dengan SHA-256 rilis. Pemasangan dalam venv baru lulus `pip check`. Perintah README menyalakan Streamlit, unggahan sungguhan melalui Chromium menampilkan skor 67,6% dan 98,3%, dan kedua kartu menampilkan lencana **Perlu dipastikan dulu**. PR #5 dan #6 sudah tergabung ke `main`. [Repo](https://github.com/sam01149/Deeplearning_rice_disease_prediction) · [PR #5](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/5) · [PR #6](https://github.com/sam01149/Deeplearning_rice_disease_prediction/pull/6) · [Rilis artefak](https://github.com/sam01149/Deeplearning_rice_disease_prediction/releases/tag/model-artifacts-v1)
+
+### 4 Desember 2026 — Persiapan Streamlit Community Cloud
+
+Branch `deploy/streamlit-cloud` memakai `app/cloud.py` sebagai entrypoint dengan Python 3.13. Aplikasi mengambil ketiga artefak dari rilis publik `model-artifacts-v1` ketika inferensi pertama diminta. Setiap unduhan diverifikasi ukuran dan SHA-256 sebelum masuk cache sementara. Jalur lokal tetap memakai `app/app.py` dan berkas pada `models/`.
+
+Uji persiapan membuka entrypoint, menolak hash yang tidak cocok, mengunduh artefak ke cache kosong, dan memastikan cache dipakai ulang. Foto validasi yang sama menghasilkan skor yang diharapkan, yaitu CNN 67,6% dan EfficientNetB0 98,3%.
