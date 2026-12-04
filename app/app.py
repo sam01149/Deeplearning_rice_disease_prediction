@@ -64,35 +64,32 @@ def show_error(message):
 
 
 CONFIDENT_SCORE = 0.80
-ESCALATE_LABEL = "Temui pihak terkait (petugas pertanian, kader, atau ketua kelompok tani) jika:"
+ESCALATE_LABEL = "Konsultasikan dengan penyuluh atau petugas pertanian jika"
 
 
 def format_score(score: float) -> str:
     return f"{score * 100:.1f}".replace(".", ",")
 
 
-def model_result(model_name: str, prediction: Prediction, uncertain: bool) -> str:
+def model_result(model_name: str, prediction: Prediction) -> str:
     guidance = GUIDANCE[prediction.label]
     label = escape(guidance.label)
     score = format_score(prediction.score)
     steps = "".join(f"<li>{escape(step)}</li>" for step in guidance.steps)
-    badge_text = "Perlu dipastikan dulu" if uncertain else escape(guidance.urgency)
-    badge_class = "padi-urgency is-uncertain" if uncertain else "padi-urgency"
     return f"""
       <section class="padi-model" aria-label="{model_name}">
         <p class="padi-model-name">{model_name}</p>
         <h3>{label}</h3>
         <p class="padi-score">{score}%</p>
         <p class="padi-score-label">Skor model</p>
-        <p class="{badge_class}">{badge_text}</p>
         <p class="padi-sign"><strong>Cocokkan dengan daun Anda:</strong> {escape(guidance.sign)}</p>
         <p class="padi-cause"><strong>{escape(guidance.cause)}</strong> · {escape(guidance.cause_note)}</p>
         <details class="padi-detail">
           <summary>Gejala dan saran awal</summary>
-          <p class="padi-steps-title"><strong>Langkah hari ini</strong></p>
+          <p class="padi-steps-title"><strong>Yang bisa diperiksa</strong></p>
           <ol class="padi-steps">{steps}</ol>
           <p class="padi-escalate"><strong>{ESCALATE_LABEL}</strong> {escape(guidance.escalate)}</p>
-          <p class="padi-bring">Bawa 2–3 daun bergejala di dalam kantong plastik.</p>
+          <p class="padi-bring">Tunjukkan foto gejala dan catatan pengamatan saat berkonsultasi.</p>
           <p class="padi-source"><span>Sumber</span>
             <a href="{escape(guidance.source_url)}" target="_blank" rel="noopener noreferrer">
               {escape(guidance.source_name)}
@@ -127,12 +124,12 @@ def show_results(predictions: tuple[Prediction, Prediction]):
         """)
     st.html(f"""
       <div class="padi-models" aria-label="Perbandingan prediksi">
-        {model_result("CNN Baseline", cnn, not certain)}
-        {model_result("EfficientNetB0", efficientnet, not certain)}
+        {model_result("CNN Baseline", cnn)}
+        {model_result("EfficientNetB0", efficientnet)}
       </div>
     """)
-    st.html('<p class="padi-explain">Skor berlaku untuk prediksi pada foto ini. '
-            'Akurasi tiap model dihitung terpisah pada data uji.</p>')
+    st.html('<p class="padi-explain">Skor menunjukkan keyakinan model pada foto ini. '
+            'Kebutuhan penanganan bergantung pada gejala di lapangan.</p>')
 
 
 def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
@@ -146,7 +143,7 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
       </header>
       <div class="padi-intro">
         <h1>Periksa daun padi</h1>
-        <p>Unggah satu foto daun untuk membandingkan prediksi CNN Baseline dan EfficientNetB0.</p>
+        <p>Unggah atau ambil satu foto daun untuk membandingkan prediksi CNN Baseline dan EfficientNetB0.</p>
       </div>
     """)
 
@@ -154,10 +151,16 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
         photo_column, results_column = st.columns([4, 7], gap="medium")
 
     photo = None
-    digest = None
+    photo_identity = None
     with photo_column, st.container(key="photo_panel", border=True):
         st.html('<h2 class="padi-panel-title">Foto daun</h2>')
-        upload = st.file_uploader("Pilih foto daun padi", type=("jpg", "jpeg", "png"), key="leaf_photo")
+        mode = st.radio("Sumber foto", ("Unggah foto", "Ambil foto"), horizontal=True, key="photo_mode")
+        use_camera = mode == "Ambil foto"
+        if use_camera:
+            st.caption("Izinkan akses kamera dan arahkan ke daun. Jika kamera tidak tersedia, pilih Unggah foto.")
+            upload = st.camera_input("Kamera daun padi", key="leaf_camera", label_visibility="collapsed")
+        else:
+            upload = st.file_uploader("Pilih foto daun padi", type=("jpg", "jpeg", "png"), key="leaf_photo")
         if upload:
             try:
                 photo = read_photo(upload)
@@ -168,13 +171,14 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
             except ValueError as exc:
                 show_error(str(exc))
             if photo is not None:
-                digest = sha256(upload.getbuffer()).hexdigest()
-                with st.container(key="photo_preview"):
-                    st.image(photo, caption="Foto yang akan dianalisis", width="stretch")
+                photo_identity = (mode, sha256(upload.getbuffer()).hexdigest())
+                if not use_camera:
+                    with st.container(key="photo_preview"):
+                        st.image(photo, caption="Foto yang akan dianalisis", width="stretch")
         compare = st.button("Bandingkan model", type="primary", disabled=photo is None)
 
     previous = st.session_state.get("leaf_comparison")
-    if previous is not None and previous[0] != digest:
+    if previous is not None and previous[0] != photo_identity:
         del st.session_state["leaf_comparison"]
         previous = None
 
@@ -189,7 +193,7 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
                     if download_models else "Sedang membandingkan kedua model…"
                 )
                 with st.spinner(status):
-                    previous = (digest, predict_photo(photo, directory, download_models=download_models))
+                    previous = (photo_identity, predict_photo(photo, directory, download_models=download_models))
                 st.session_state["leaf_comparison"] = previous
             except ModelArtifactError as exc:
                 action = "Coba lagi sebentar lagi." if download_models else "Ikuti petunjuk model di README, lalu coba lagi."

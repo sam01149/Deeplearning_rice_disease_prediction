@@ -128,19 +128,6 @@
 .padi-detail a { display: inline-flex; align-items: center; text-underline-offset: 3px; }
 .padi-detail p { margin: 0.1rem 0 0; }
 
-.padi-urgency {
-  display: inline-block;
-  margin: 0.5rem 0 0;
-  padding: 0.16rem 0.5rem;
-  border-radius: 4px;
-  background: var(--padi-pale);
-  color: var(--padi-green);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.padi-urgency.is-uncertain { background: #eceeec; color: #46524a; }
-
 .padi-sign {
   margin: 0.45rem 0 0;
   font-size: 0.925rem;

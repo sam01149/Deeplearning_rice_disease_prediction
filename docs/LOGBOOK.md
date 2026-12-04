@@ -196,3 +196,11 @@ Deployment menggunakan Python 3.14.10. Instalasi awal berhenti karena TensorFlow
 Uji instalasi pada Python 3.14 juga menemukan impor yang ambigu di `app/cloud.py`. Entrypoint sekarang memuat `app.app` sebagai paket, dan `AppTest` berhasil membuka aplikasi dari lingkungan yang baru.
 
 Streamlit mengambil perbaikan setelah aplikasi di-reboot. Log Cloud mengonfirmasi instalasi TensorFlow 2.22.0 selesai. Aplikasi publik terbuka tanpa login. Unggahan `IMG_20231014_173555.jpg` menghasilkan CNN **Hawar daun bakteri (67,6%)**, EfficientNetB0 **Blas daun (98,3%)**, dan pesan **Prediksi berbeda**. [Aplikasi publik](https://deeplearningricediseaseprediction.streamlit.app/)
+
+### 4 Desember 2026 — Rujukan panduan lapangan dan kamera HP
+
+Label tetap seperti **Perlu ditangani 1–2 hari ini** berasal dari teks antarmuka. Model memprediksi kelas dari satu foto. Rujukan UC IPM untuk blas mempertimbangkan perkembangan gejala, fase pertumbuhan, dan kondisi lapangan. Sesuai masukan pengguna, label tambahan di bawah skor dihapus. Pengamatan dan tanda untuk berkonsultasi dengan petugas pertanian ada di **Gejala dan saran awal**. Pesan perbedaan prediksi atau keyakinan rendah tampil sekali di atas perbandingan. [Panduan blas UC IPM](https://ipm.ucanr.edu/agriculture/rice/rice-blast/)
+
+Rujukan bercak cokelat dan hawar pelepah diganti setelah satu tautan lama kehabisan waktu dan satu mengembalikan HTTP 403. Tautan hawar daun bakteri diarahkan ke halaman RRDI yang judulnya menyebut penyakit. Enam tautan yang dipakai berhasil merespons HTTP 200.
+
+Panel **Foto daun** kini menyediakan **Unggah foto** dan **Ambil foto**. Opsi kamera aktif setelah dipilih. Keduanya memeriksa format gambar dan membandingkan CNN Baseline serta EfficientNetB0 melalui alur inferensi yang sama. Hasil dikosongkan saat sumber atau foto berubah.

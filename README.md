@@ -27,7 +27,7 @@ Setiap anggota menulis bagian laporan yang sesuai dengan pekerjaannya. Semua ang
 - **Baseline:** CNN sederhana yang dilatih dari awal.
 - **Model usulan:** EfficientNetB0 pretrained dengan fine-tuning.
 - **Evaluasi:** minimal 3 seed; Accuracy, Precision, Recall, F1; confusion matrix; studi ablasi; dan Grad-CAM.
-- **Prototipe:** Streamlit untuk mengunggah gambar, melihat prediksi dan confidence, serta membaca informasi penanganan yang telah dirujuk.
+- **Prototipe:** Streamlit untuk mengunggah atau mengambil foto, membandingkan prediksi dan skor model, serta membaca panduan pengamatan dan rujukannya.
 
 > Prediksi prototipe membantu pemeriksaan awal. Konfirmasikan gejala dengan petugas pertanian sebelum memilih tindakan penanganan.
 
@@ -86,9 +86,9 @@ python -m pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
-Buka alamat lokal yang dicetak Streamlit, pilih satu foto JPG atau PNG maksimal 10 MB, lalu pilih **Bandingkan model**. Untuk mencoba kasus saat prediksi berbeda, gunakan gambar [`IMG_20231014_173555.jpg`](data/processed/rice_256/Bacterial%20Leaf%20Blight/IMG_20231014_173555.jpg) dari split validasi.
+Buka alamat lokal yang dicetak Streamlit atau [aplikasi publik](https://deeplearningricediseaseprediction.streamlit.app/). Pilih **Unggah foto** untuk berkas JPG atau PNG maksimal 10 MB. Pilih **Ambil foto** untuk menggunakan kamera dan izinkan akses kamera di browser. Setelah satu foto siap, pilih **Bandingkan model**. Untuk mencoba kasus saat prediksi berbeda, gunakan gambar [`IMG_20231014_173555.jpg`](data/processed/rice_256/Bacterial%20Leaf%20Blight/IMG_20231014_173555.jpg) dari split validasi.
 
-Kedua kolom menampilkan prediksi dan skor model untuk foto tersebut. Bagian **Gejala dan saran awal** berisi panduan pemeriksaan dan rujukan per prediksi.
+Kedua kolom menampilkan prediksi dan skor model untuk foto tersebut. Bagian **Gejala dan saran awal** berisi ciri yang perlu diperiksa, kapan perlu berkonsultasi berdasarkan gejala di lapangan, dan tautan rujukan untuk tiap prediksi.
 
 ### Streamlit Community Cloud
 
