@@ -135,9 +135,10 @@ Disusun 4 Desember 2026 untuk prototipe **CNN baseline vs EfficientNetB0**. Kerj
 
 ### 6. Demo dan pengumpulan
 
-- [x] Format demo ditetapkan sebagai rekaman MP4 dari aplikasi lokal. Kerjakan deployment bila tautan aplikasi publik diminta. Jika diperlukan tautan publik, deploy aplikasi dan uji akses serta prediksinya dari sesi pengguna lain.
+- [x] Siapkan video demo MP4 dari aplikasi lokal.
 - [x] Rekam alur unggah foto, kedua prediksi, cara membaca skor, dan contoh saat hasil berbeda. Jika video mencantumkan Accuracy, Precision, Recall, atau F1, pakai hasil split uji dari Evaluator.
 - [x] Periksa tautan GitHub dan video, lalu siapkan keduanya untuk pengumpulan bersama tautan aplikasi jika diminta.
+- [x] Uji tautan publik Streamlit tanpa login dan jalankan satu foto validasi sampai kedua prediksi tampil.
 
 ### 4 Desember 2026 — Uji salinan repo baru dan pengajuan PR
 
@@ -193,3 +194,5 @@ Uji persiapan membuka entrypoint, menolak hash yang tidak cocok, mengunduh artef
 Deployment menggunakan Python 3.14.10. Instalasi awal berhenti karena TensorFlow 2.21.0 tidak menyediakan wheel CPython 3.14. `requirements.txt` kini memilih TensorFlow 2.22.0 pada Python 3.14 dan mempertahankan TensorFlow 2.21.0 pada Python 3.13. Resolusi dependensi Python 3.14 untuk Linux x86_64 berhasil memilih TensorFlow 2.22.0.
 
 Uji instalasi pada Python 3.14 juga menemukan impor yang ambigu di `app/cloud.py`. Entrypoint sekarang memuat `app.app` sebagai paket, dan `AppTest` berhasil membuka aplikasi dari lingkungan yang baru.
+
+Streamlit mengambil perbaikan setelah aplikasi di-reboot. Log Cloud mengonfirmasi instalasi TensorFlow 2.22.0 selesai. Aplikasi publik terbuka tanpa login. Unggahan `IMG_20231014_173555.jpg` menghasilkan CNN **Hawar daun bakteri (67,6%)**, EfficientNetB0 **Blas daun (98,3%)**, dan pesan **Prediksi berbeda**. [Aplikasi publik](https://deeplearningricediseaseprediction.streamlit.app/)
