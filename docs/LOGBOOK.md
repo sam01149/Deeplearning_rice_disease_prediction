@@ -214,3 +214,7 @@ Kedua entrypoint lulus pemeriksaan Streamlit 1.52.2. Uji browser lokal mencakup 
 ### 7 Desember 2026 — Penjelasan hasil uji untuk pembaca dashboard
 
 Tab **Performa model** mendahulukan arti hasil bagi pembaca. Ringkasan menguraikan keunggulan EfficientNetB0 dalam akurasi keseluruhan dan CNN Baseline dalam F1 makro. Panduan memakai contoh blas daun untuk menerangkan precision dan recall, menjelaskan bobot yang sama untuk tiap kelas pada metrik makro, dan memberi contoh cara membaca simpangan baku. Catatan di bawahnya menunjukkan bahwa kedua model yang dipakai tab **Periksa daun** sama-sama menjawab benar pada 90 dari 137 foto uji untuk seed 42.
+
+### 7 Desember 2026 — Ringkasan disusun untuk pembaca awam
+
+Ringkasan tab **Performa model** memakai padanan sekitar 66 dan 64 prediksi benar per 100 foto untuk menjelaskan rata-rata akurasi. Hasil untuk model yang tersedia di aplikasi, yaitu 90 dari 137 foto yang benar untuk masing-masing model pada seed 42, diletakkan sebelum tabel. Istilah teknis tetap dapat ditemukan pada label metrik dan dijelaskan dengan pertanyaan praktis. Arti tanda ± diterangkan sebagai variasi hasil tiga percobaan dengan angka pada tabel sebagai contoh.

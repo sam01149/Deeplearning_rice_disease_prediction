@@ -167,6 +167,11 @@
   font-weight: 400;
 }
 
+.padi-performance-context.padi-explain {
+  max-width: 78ch;
+  margin: 0 0 1rem;
+}
+
 .padi-performance-panel {
   padding: clamp(0.65rem, 2.5vw, 1.35rem);
   border: 1px solid var(--padi-line);

@@ -1,20 +1,24 @@
 <div class="padi-intro">
   <h1>Performa model</h1>
-  <p>Kedua model dinilai pada 137 foto daun yang sama. Angka di tab ini merangkum tiga kali pelatihan dengan seed 42, 123, dan 2024.</p>
+  <p>Kedua model diuji pada 137 foto daun yang sama. Tabel ini merangkum hasil dari tiga kali pelatihan.</p>
 </div>
 
 <div class="padi-performance-summary">
   <div>
-    <p>Ketepatan secara keseluruhan</p>
-    <strong>EfficientNetB0 lebih sering memberi label yang benar</strong>
-    <p class="padi-summary-explanation">Akurasi rata-ratanya 66,42%, unggul 2,19 poin persentase dari CNN Baseline.</p>
+    <p>Jika dihitung dari semua foto</p>
+    <strong>EfficientNetB0 lebih sering benar</strong>
+    <p class="padi-summary-explanation">Rata-ratanya setara dengan sekitar 66 prediksi benar per 100 foto uji. CNN Baseline sekitar 64.</p>
   </div>
   <div>
-    <p>Ketepatan dan cakupan per kelas</p>
+    <p>Jika semua kategori sama penting</p>
     <strong>CNN Baseline meraih F1 makro lebih tinggi</strong>
-    <p class="padi-summary-explanation">F1 makronya 53,24%, unggul 2,06 poin persentase saat keenam kelas diberi bobot yang sama.</p>
+    <p class="padi-summary-explanation">Skor ini melihat apakah model memberi label yang tepat dan seberapa banyak foto dari tiap kategori berhasil dikenali.</p>
   </div>
 </div>
+
+<p class="padi-performance-context padi-explain">
+  <strong>Untuk pemeriksaan di aplikasi ini</strong>, kedua model yang tersedia sama-sama benar pada 90 dari 137 foto uji. Keduanya berasal dari salah satu dari tiga pelatihan di atas.
+</p>
 
 <section class="padi-performance-panel" aria-labelledby="padi-test-metrics">
   <h2 class="padi-panel-title" id="padi-test-metrics">Metrik pada data uji</h2>
@@ -50,31 +54,30 @@
     </tbody>
   </table>
   <p class="padi-explain" id="padi-test-notes">
-    <strong>66,42% ± 1,93</strong> berarti akurasi rata-rata 66,42%. Angka 1,93 adalah simpangan baku dalam poin persentase. Makin kecil angka setelah ±, makin konsisten hasilnya di tiga percobaan.
+    <strong>66,42% ± 1,93</strong> berarti rata-rata 66,42% foto diberi label dengan benar. Angka setelah ± menunjukkan seberapa jauh hasil tiga percobaan berbeda dari rata-ratanya. Angka yang lebih kecil berarti hasilnya lebih konsisten.
   </p>
 
   <div class="padi-metric-guide">
-    <h3>Cara membaca metrik</h3>
-    <p>Untuk metrik makro, skor tiap kelas dihitung dulu, lalu dirata-ratakan. Jadi kelas dengan sedikit foto punya bobot yang sama dengan kelas yang fotonya lebih banyak.</p>
+    <h3>Arti angka di tabel</h3>
+    <p>Kata <strong>makro</strong> berarti setiap kategori dinilai sama penting, termasuk kategori yang jumlah fotonya lebih sedikit.</p>
     <dl>
       <div>
         <dt>Akurasi</dt>
-        <dd>Dari semua foto uji, berapa persen yang diberi label dengan benar?</dd>
+        <dd>Dari semua foto uji, berapa banyak yang diberi label dengan benar?</dd>
       </div>
       <div>
         <dt>Precision makro</dt>
-        <dd>Dari foto yang diprediksi menunjukkan blas daun, berapa persen yang label aslinya blas daun?</dd>
+        <dd>Kalau model bilang “blas daun”, seberapa sering tebakan itu benar?</dd>
       </div>
       <div>
         <dt>Recall makro</dt>
-        <dd>Dari semua foto berlabel blas daun, berapa persen yang berhasil dikenali sebagai blas daun?</dd>
+        <dd>Dari semua foto yang berlabel blas daun, seberapa banyak yang berhasil dikenali model?</dd>
       </div>
       <div>
         <dt>F1 makro</dt>
-        <dd>Merangkum precision dan recall dalam satu skor per kelas. Skornya tinggi jika model tepat saat memberi label dan berhasil mengenali banyak foto dari kelas itu.</dd>
+        <dd>Skor gabungan dari precision dan recall. Nilainya tinggi saat model jarang salah memberi label dan jarang melewatkan foto dari kategori yang seharusnya dikenali.</dd>
       </div>
     </dl>
   </div>
 
-  <p class="padi-explain">Model di tab <strong>Periksa daun</strong> berasal dari percobaan seed 42. Pada percobaan ini, masing-masing model memberi label yang benar pada 90 dari 137 foto uji.</p>
 </section>
