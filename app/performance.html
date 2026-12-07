@@ -1,16 +1,18 @@
 <div class="padi-intro">
   <h1>Performa model</h1>
-  <p>137 foto uji yang sama untuk kedua model, dengan seed pelatihan 42, 123, dan 2024.</p>
+  <p>Kedua model dinilai pada 137 foto daun yang sama. Angka di tab ini merangkum tiga kali pelatihan dengan seed 42, 123, dan 2024.</p>
 </div>
 
 <div class="padi-performance-summary">
   <div>
-    <p>Akurasi uji</p>
-    <strong>EfficientNetB0 unggul 2,19 poin persentase</strong>
+    <p>Ketepatan secara keseluruhan</p>
+    <strong>EfficientNetB0 lebih sering memberi label yang benar</strong>
+    <p class="padi-summary-explanation">Akurasi rata-ratanya 66,42%, unggul 2,19 poin persentase dari CNN Baseline.</p>
   </div>
   <div>
-    <p>F1 makro</p>
-    <strong>CNN Baseline unggul 2,06 poin persentase</strong>
+    <p>Ketepatan dan cakupan per kelas</p>
+    <strong>CNN Baseline meraih F1 makro lebih tinggi</strong>
+    <p class="padi-summary-explanation">F1 makronya 53,24%, unggul 2,06 poin persentase saat keenam kelas diberi bobot yang sama.</p>
   </div>
 </div>
 
@@ -48,7 +50,31 @@
     </tbody>
   </table>
   <p class="padi-explain" id="padi-test-notes">
-    Rerata tiga seed dalam persen, dengan simpangan baku dalam poin persentase. Metrik makro memberi bobot yang sama pada setiap kelas.
+    <strong>66,42% ± 1,93</strong> berarti akurasi rata-rata 66,42%. Angka 1,93 adalah simpangan baku dalam poin persentase. Makin kecil angka setelah ±, makin konsisten hasilnya di tiga percobaan.
   </p>
-  <p class="padi-explain">Tabel 4 laporan membulatkan angka ke satu desimal. Tab Periksa daun memakai model dari seed 42.</p>
+
+  <div class="padi-metric-guide">
+    <h3>Cara membaca metrik</h3>
+    <p>Untuk metrik makro, skor tiap kelas dihitung dulu, lalu dirata-ratakan. Jadi kelas dengan sedikit foto punya bobot yang sama dengan kelas yang fotonya lebih banyak.</p>
+    <dl>
+      <div>
+        <dt>Akurasi</dt>
+        <dd>Dari semua foto uji, berapa persen yang diberi label dengan benar?</dd>
+      </div>
+      <div>
+        <dt>Precision makro</dt>
+        <dd>Dari foto yang diprediksi menunjukkan blas daun, berapa persen yang label aslinya blas daun?</dd>
+      </div>
+      <div>
+        <dt>Recall makro</dt>
+        <dd>Dari semua foto berlabel blas daun, berapa persen yang berhasil dikenali sebagai blas daun?</dd>
+      </div>
+      <div>
+        <dt>F1 makro</dt>
+        <dd>Merangkum precision dan recall dalam satu skor per kelas. Skornya tinggi jika model tepat saat memberi label dan berhasil mengenali banyak foto dari kelas itu.</dd>
+      </div>
+    </dl>
+  </div>
+
+  <p class="padi-explain">Model di tab <strong>Periksa daun</strong> berasal dari percobaan seed 42. Pada percobaan ini, masing-masing model memberi label yang benar pada 90 dari 137 foto uji.</p>
 </section>

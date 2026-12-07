@@ -210,3 +210,7 @@ Panel **Foto daun** kini menyediakan **Unggah foto** dan **Ambil foto**. Opsi ka
 Aplikasi Streamlit menampilkan navigasi atas **Periksa daun** dan **Performa model**. Tab pemeriksaan terbuka pertama kali. Panel unggah, tombol perbandingan, dan tampilan hasil dirapikan untuk desktop dan ponsel. Tab performa merangkum akurasi, precision makro, recall makro, dan F1 makro pada 137 foto uji. Rerata dan simpangan baku dari tiga seed ditampilkan dengan dua desimal, sesuai catatan evaluasi dan pembulatan di Tabel 4 laporan. Inferensi foto memakai checkpoint seed 42.
 
 Kedua entrypoint lulus pemeriksaan Streamlit 1.52.2. Uji browser lokal mencakup navigasi keyboard, tampilan pada lebar 320, 390, 768, dan 1.440 px, serta pengunggahan foto validasi yang menghasilkan skor 67,6% dan 98,3%. Foto dan prediksi tetap tersedia setelah berpindah tab. Perubahan diterapkan di repo lokal.
+
+### 7 Desember 2026 — Penjelasan hasil uji untuk pembaca dashboard
+
+Tab **Performa model** mendahulukan arti hasil bagi pembaca. Ringkasan menguraikan keunggulan EfficientNetB0 dalam akurasi keseluruhan dan CNN Baseline dalam F1 makro. Panduan memakai contoh blas daun untuk menerangkan precision dan recall, menjelaskan bobot yang sama untuk tiap kelas pada metrik makro, dan memberi contoh cara membaca simpangan baku. Catatan di bawahnya menunjukkan bahwa kedua model yang dipakai tab **Periksa daun** sama-sama menjawab benar pada 90 dari 137 foto uji untuk seed 42.
