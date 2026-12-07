@@ -132,18 +132,11 @@ def show_results(predictions: tuple[Prediction, Prediction]):
             'Kebutuhan penanganan bergantung pada gejala di lapangan.</p>')
 
 
-def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
-    st.set_page_config(page_title="Periksa daun padi", layout="wide")
-    st.html(APP_DIR / "styles.css")
+def show_inspection(directory: Path, *, download_models: bool):
     st.html("""
-      <header class="padi-masthead">
-        <strong>Tugas Besar Deep Learning</strong>
-        <a href="https://github.com/sam01149/Deeplearning_rice_disease_prediction"
-           target="_blank" rel="noopener noreferrer">Repositori GitHub</a>
-      </header>
       <div class="padi-intro">
         <h1>Periksa daun padi</h1>
-        <p>Unggah atau ambil satu foto daun untuk membandingkan prediksi CNN Baseline dan EfficientNetB0.</p>
+        <p>Bandingkan prediksi CNN Baseline dan EfficientNetB0 pada satu foto daun padi.</p>
       </div>
     """)
 
@@ -175,7 +168,7 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
                 if not use_camera:
                     with st.container(key="photo_preview"):
                         st.image(photo, caption="Foto yang akan dianalisis", width="stretch")
-        compare = st.button("Bandingkan model", type="primary", disabled=photo is None)
+        compare = st.button("Bandingkan model", type="primary", disabled=photo is None, width="stretch")
 
     previous = st.session_state.get("leaf_comparison")
     if previous is not None and previous[0] != photo_identity:
@@ -203,8 +196,29 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
         if previous is not None:
             show_results(previous[1])
         elif not compare:
-            message = "Pilih satu foto daun untuk memulai." if photo is None else "Foto siap. Pilih Bandingkan model."
-            st.html(f'<p class="padi-explain" role="status">{message}</p>')
+            message = (
+                "Pilih foto dari perangkat atau ambil foto dengan kamera."
+                if photo is None else "Foto siap. Pilih Bandingkan model untuk melihat prediksi."
+            )
+            st.html(f'<p class="padi-empty" role="status">{message}</p>')
+
+
+def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
+    st.set_page_config(page_title="Periksa daun padi", layout="wide")
+    st.html(APP_DIR / "styles.css")
+    with st.container(key="padi_navigation", gap=None):
+        st.html("""
+          <header class="padi-masthead">
+            <strong>Tugas Besar Deep Learning</strong>
+            <a href="https://github.com/sam01149/Deeplearning_rice_disease_prediction"
+               target="_blank" rel="noopener noreferrer">Repositori GitHub <span aria-hidden="true">↗</span></a>
+          </header>
+        """)
+        inspection, performance = st.tabs(["Periksa daun", "Performa model"])
+        with inspection:
+            show_inspection(directory, download_models=download_models)
+        with performance:
+            st.html(APP_DIR / "performance.html")
 
 
 if __name__ == "__main__":

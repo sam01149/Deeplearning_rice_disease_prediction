@@ -1,0 +1,54 @@
+<div class="padi-intro">
+  <h1>Performa model</h1>
+  <p>137 foto uji yang sama untuk kedua model, dengan seed pelatihan 42, 123, dan 2024.</p>
+</div>
+
+<div class="padi-performance-summary">
+  <div>
+    <p>Akurasi uji</p>
+    <strong>EfficientNetB0 unggul 2,19 poin persentase</strong>
+  </div>
+  <div>
+    <p>F1 makro</p>
+    <strong>CNN Baseline unggul 2,06 poin persentase</strong>
+  </div>
+</div>
+
+<section class="padi-performance-panel" aria-labelledby="padi-test-metrics">
+  <h2 class="padi-panel-title" id="padi-test-metrics">Metrik pada data uji</h2>
+  <table class="padi-performance-table" aria-labelledby="padi-test-metrics" aria-describedby="padi-test-notes">
+    <thead>
+      <tr>
+        <th scope="col">Metrik</th>
+        <th scope="col">CNN Baseline</th>
+        <th scope="col">EfficientNetB0</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Akurasi</th>
+        <td><strong>64,23%</strong> <span>± 1,26</span></td>
+        <td><strong>66,42%</strong> <span>± 1,93</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Precision makro</th>
+        <td><strong>55,61%</strong> <span>± 2,65</span></td>
+        <td><strong>52,79%</strong> <span>± 1,73</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Recall makro</th>
+        <td><strong>53,29%</strong> <span>± 0,83</span></td>
+        <td><strong>52,73%</strong> <span>± 2,46</span></td>
+      </tr>
+      <tr>
+        <th scope="row">F1 makro</th>
+        <td><strong>53,24%</strong> <span>± 0,37</span></td>
+        <td><strong>51,18%</strong> <span>± 0,70</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="padi-explain" id="padi-test-notes">
+    Rerata tiga seed dalam persen, dengan simpangan baku dalam poin persentase. Metrik makro memberi bobot yang sama pada setiap kelas.
+  </p>
+  <p class="padi-explain">Tabel 4 laporan membulatkan angka ke satu desimal. Tab Periksa daun memakai model dari seed 42.</p>
+</section>

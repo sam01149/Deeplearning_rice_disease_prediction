@@ -204,3 +204,9 @@ Label tetap seperti **Perlu ditangani 1–2 hari ini** berasal dari teks antarmu
 Rujukan bercak cokelat dan hawar pelepah diganti setelah satu tautan lama kehabisan waktu dan satu mengembalikan HTTP 403. Tautan hawar daun bakteri diarahkan ke halaman RRDI yang judulnya menyebut penyakit. Enam tautan yang dipakai berhasil merespons HTTP 200.
 
 Panel **Foto daun** kini menyediakan **Unggah foto** dan **Ambil foto**. Opsi kamera aktif setelah dipilih. Keduanya memeriksa format gambar dan membandingkan CNN Baseline serta EfficientNetB0 melalui alur inferensi yang sama. Hasil dikosongkan saat sumber atau foto berubah.
+
+### 7 Desember 2026 — Navigasi dan ringkasan performa pada prototipe
+
+Aplikasi Streamlit menampilkan navigasi atas **Periksa daun** dan **Performa model**. Tab pemeriksaan terbuka pertama kali. Panel unggah, tombol perbandingan, dan tampilan hasil dirapikan untuk desktop dan ponsel. Tab performa merangkum akurasi, precision makro, recall makro, dan F1 makro pada 137 foto uji. Rerata dan simpangan baku dari tiga seed ditampilkan dengan dua desimal, sesuai catatan evaluasi dan pembulatan di Tabel 4 laporan. Inferensi foto memakai checkpoint seed 42.
+
+Kedua entrypoint lulus pemeriksaan Streamlit 1.52.2. Uji browser lokal mencakup navigasi keyboard, tampilan pada lebar 320, 390, 768, dan 1.440 px, serta pengunggahan foto validasi yang menghasilkan skor 67,6% dan 98,3%. Foto dan prediksi tetap tersedia setelah berpindah tab. Perubahan diterapkan di repo lokal.
