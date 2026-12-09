@@ -12,6 +12,7 @@ import streamlit as st
 
 APP_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = str(APP_DIR.parent)
+REPOSITORY_URL = "https://github.com/sam01149/Deeplearning_rice_disease_prediction"
 # The installed Streamlit launcher adds app/, so make the shared src/ package discoverable.
 if PROJECT_DIR not in sys.path:
     sys.path.insert(0, PROJECT_DIR)
@@ -80,9 +81,12 @@ def model_result(model_name: str, prediction: Prediction) -> str:
       <section class="padi-model" aria-label="{model_name}">
         <p class="padi-model-name">{model_name}</p>
         <h3>{label}</h3>
-        <p class="padi-score">{score}%</p>
-        <p class="padi-score-label">Skor model</p>
-        <p class="padi-sign"><strong>Cocokkan dengan daun Anda:</strong> {escape(guidance.sign)}</p>
+        <div class="padi-score-row">
+          <p class="padi-score-label">Skor model</p>
+          <p class="padi-score">{score}%</p>
+        </div>
+        <meter class="padi-score-meter" min="0" max="1" value="{prediction.score}" aria-hidden="true"></meter>
+        <p class="padi-sign"><strong>Cocokkan dengan daun Anda</strong> {escape(guidance.sign)}</p>
         <p class="padi-cause"><strong>{escape(guidance.cause)}</strong> · {escape(guidance.cause_note)}</p>
         <details class="padi-detail">
           <summary>Gejala dan saran awal</summary>
@@ -106,38 +110,42 @@ def show_results(predictions: tuple[Prediction, Prediction]):
     weakest_name, weakest = min(models, key=lambda item: item[1].score)
     agree = cnn.label == efficientnet.label
     certain = agree and weakest.score >= CONFIDENT_SCORE
-    if not certain:
-        if agree:
-            heading = "Keyakinan model rendah"
-            lead = (f"Kedua model sepakat pada {escape(GUIDANCE[cnn.label].label)}, "
-                    f"tetapi skor terendah baru {format_score(weakest.score)}%.")
-        else:
-            heading = "Prediksi berbeda"
-            lead = ("Kedua model menunjuk penyakit yang berbeda dan skor "
-                    f"{weakest_name} masih {format_score(weakest.score)}%.")
-        st.html(f"""
-          <div class="padi-notice" role="status">
-            <strong>{heading}</strong>
-            <p>{lead} Pastikan terlebih dahulu: cocokkan ciri di bawah dengan daun Anda
-               sebelum bertindak.</p>
-          </div>
-        """)
+    if not agree:
+        heading = "Prediksi berbeda"
+        lead = ("Kedua model memilih kategori yang berbeda. Cocokkan ciri di bawah "
+                "dengan gejala pada daun Anda sebelum mengambil tindakan.")
+    elif not certain:
+        heading = "Keyakinan model rendah"
+        lead = (f"Kedua model memilih kategori yang sama. Skor {weakest_name} "
+                f"sebesar {format_score(weakest.score)}%. Periksa ciri pada daun sebelum bertindak.")
+    else:
+        heading = "Prediksi sama"
+        lead = "Kedua model memilih kategori yang sama. Periksa kecocokannya dengan ciri pada daun."
+    notice_style = "padi-notice padi-notice-agreement" if certain else "padi-notice"
     st.html(f"""
+      <div class="{notice_style}" role="status">
+        <strong>{heading}</strong>
+        <p>{lead}</p>
+      </div>
       <div class="padi-models" aria-label="Perbandingan prediksi">
         {model_result("CNN Baseline", cnn)}
         {model_result("EfficientNetB0", efficientnet)}
       </div>
+      <p class="padi-explain">Skor berlaku untuk foto ini. Akurasi model diukur pada data uji
+        dan dapat dilihat di tab <strong>Performa model</strong>.</p>
     """)
-    st.html('<p class="padi-explain">Skor menunjukkan keyakinan model pada foto ini. '
-            'Kebutuhan penanganan bergantung pada gejala di lapangan.</p>')
 
 
 def show_inspection(directory: Path, *, download_models: bool):
     st.html("""
-      <div class="padi-intro">
-        <h1>Periksa daun padi</h1>
-        <p>Bandingkan prediksi CNN Baseline dan EfficientNetB0 pada satu foto daun padi.</p>
-      </div>
+      <header class="padi-hero">
+        <div class="padi-hero-copy">
+          <h1>Periksa daun padi</h1>
+          <p>Unggah atau ambil satu foto daun padi, lalu bandingkan prediksi CNN Baseline dan EfficientNetB0.</p>
+          <a class="padi-hero-link" href="#padi-photo">Mulai pemeriksaan <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="padi-hero-image" src="app/static/rice-paddy.webp" alt="" width="1280" height="640">
+      </header>
     """)
 
     with st.container(key="workspace"):
@@ -145,15 +153,26 @@ def show_inspection(directory: Path, *, download_models: bool):
 
     photo = None
     photo_identity = None
-    with photo_column, st.container(key="photo_panel", border=True):
-        st.html('<h2 class="padi-panel-title">Foto daun</h2>')
-        mode = st.radio("Sumber foto", ("Unggah foto", "Ambil foto"), horizontal=True, key="photo_mode")
+    with photo_column, st.container(key="photo_panel"):
+        st.html("""
+          <div class="padi-panel-heading" id="padi-photo" tabindex="-1">
+            <h2 class="padi-panel-title">Foto daun</h2>
+            <p>Gunakan foto yang terang, tajam, dan memperlihatkan gejala dengan jelas.</p>
+          </div>
+        """)
+        mode = st.radio(
+            "Sumber foto", ("Unggah foto", "Ambil foto"), horizontal=True,
+            key="photo_mode", label_visibility="collapsed",
+        )
         use_camera = mode == "Ambil foto"
         if use_camera:
             st.caption("Izinkan akses kamera dan arahkan ke daun. Jika kamera tidak tersedia, pilih Unggah foto.")
             upload = st.camera_input("Kamera daun padi", key="leaf_camera", label_visibility="collapsed")
         else:
-            upload = st.file_uploader("Pilih foto daun padi", type=("jpg", "jpeg", "png"), key="leaf_photo")
+            upload = st.file_uploader(
+                "Pilih foto daun padi", type=("jpg", "jpeg", "png"), key="leaf_photo",
+                label_visibility="collapsed",
+            )
         if upload:
             try:
                 photo = read_photo(upload)
@@ -175,8 +194,13 @@ def show_inspection(directory: Path, *, download_models: bool):
         del st.session_state["leaf_comparison"]
         previous = None
 
-    with results_column, st.container(key="results_panel", border=True):
-        st.html('<h2 class="padi-panel-title">Hasil perbandingan</h2>')
+    with results_column, st.container(key="results_panel"):
+        st.html("""
+          <div class="padi-panel-heading">
+            <h2 class="padi-panel-title">Hasil perbandingan</h2>
+            <p>Prediksi dan skor dari masing-masing model.</p>
+          </div>
+        """)
         if compare and photo is not None:
             st.session_state.pop("leaf_comparison", None)
             previous = None
@@ -196,22 +220,32 @@ def show_inspection(directory: Path, *, download_models: bool):
         if previous is not None:
             show_results(previous[1])
         elif not compare:
-            message = (
-                "Pilih foto dari perangkat atau ambil foto dengan kamera."
-                if photo is None else "Foto siap. Pilih Bandingkan model untuk melihat prediksi."
-            )
-            st.html(f'<p class="padi-empty" role="status">{message}</p>')
+            if photo is None:
+                title = "Belum ada hasil"
+                message = "Tambahkan foto daun padi untuk mulai memeriksa."
+            else:
+                title = "Foto siap diperiksa"
+                message = "Pilih Bandingkan model untuk melihat prediksi."
+            st.html(f"""
+              <div class="padi-empty" role="status">
+                <strong>{title}</strong>
+                <p>{message}</p>
+              </div>
+            """)
 
 
 def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
     st.set_page_config(page_title="Periksa daun padi", layout="wide")
     st.html(APP_DIR / "styles.css")
     with st.container(key="padi_navigation", gap=None):
-        st.html("""
-          <header class="padi-masthead">
-            <strong>Tugas Besar Deep Learning</strong>
-            <a href="https://github.com/sam01149/Deeplearning_rice_disease_prediction"
-               target="_blank" rel="noopener noreferrer">Repositori GitHub <span aria-hidden="true">↗</span></a>
+        st.html(f"""
+          <header class="padi-masthead" id="padi-top" tabindex="-1">
+            <div class="padi-brand">
+              <span class="padi-brand-mark" aria-hidden="true"></span>
+              <span>Periksa Daun Padi</span>
+            </div>
+            <a class="padi-repository" href="{REPOSITORY_URL}"
+               target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </header>
         """)
         inspection, performance = st.tabs(["Periksa daun", "Performa model"])
@@ -219,6 +253,20 @@ def main(*, directory: Path = MODEL_DIR, download_models: bool = False):
             show_inspection(directory, download_models=download_models)
         with performance:
             st.html(APP_DIR / "performance.html")
+    st.html(f"""
+      <footer class="padi-footer">
+        <div class="padi-footer-content">
+          <div>
+            <strong>Tugas Besar Deep Learning · Tim 2</strong>
+            <p>Prototipe pemeriksaan awal. Pertimbangkan gejala di lapangan saat menentukan penanganan.</p>
+          </div>
+          <nav aria-label="Tautan proyek">
+            <a href="{REPOSITORY_URL}" target="_blank" rel="noopener noreferrer">Repositori proyek ↗</a>
+            <a href="#padi-top">Ke atas ↑</a>
+          </nav>
+        </div>
+      </footer>
+    """)
 
 
 if __name__ == "__main__":

@@ -1,24 +1,27 @@
-<div class="padi-intro">
+<header class="padi-intro">
   <h1>Performa model</h1>
-  <p>Kedua model diuji pada 137 foto daun yang sama. Tabel ini merangkum hasil dari tiga kali pelatihan.</p>
-</div>
+  <p>Hasil tiga kali pelatihan, dengan 137 foto daun yang sama untuk menguji kedua model.</p>
+</header>
 
 <div class="padi-performance-summary">
-  <div>
-    <p>Jika dihitung dari semua foto</p>
-    <strong>EfficientNetB0 lebih sering benar</strong>
+  <article>
+    <p class="padi-insight-label">Akurasi · EfficientNetB0</p>
+    <p class="padi-insight-metric">66,42%</p>
+    <h2>Lebih sering benar secara keseluruhan</h2>
     <p class="padi-summary-explanation">Rata-ratanya setara dengan sekitar 66 prediksi benar per 100 foto uji. CNN Baseline sekitar 64.</p>
-  </div>
-  <div>
-    <p>Jika semua kategori sama penting</p>
-    <strong>CNN Baseline meraih F1 makro lebih tinggi</strong>
-    <p class="padi-summary-explanation">Skor ini melihat apakah model memberi label yang tepat dan seberapa banyak foto dari tiap kategori berhasil dikenali.</p>
-  </div>
+  </article>
+  <article>
+    <p class="padi-insight-label">F1 makro · CNN Baseline</p>
+    <p class="padi-insight-metric">53,24%</p>
+    <h2>F1 lebih tinggi saat tiap kategori berbobot sama</h2>
+    <p class="padi-summary-explanation">F1 memadukan ketepatan label dan seberapa banyak foto dari tiap kategori berhasil dikenali.</p>
+  </article>
 </div>
 
-<p class="padi-performance-context padi-explain">
-  <strong>Untuk pemeriksaan di aplikasi ini</strong>, kedua model yang tersedia sama-sama benar pada 90 dari 137 foto uji. Keduanya berasal dari salah satu dari tiga pelatihan di atas.
-</p>
+<div class="padi-performance-context">
+  <strong>90 dari 137</strong>
+  <p>Jumlah foto uji yang dijawab benar oleh masing-masing model yang dipakai di aplikasi ini. Keduanya berasal dari pelatihan dengan seed 42.</p>
+</div>
 
 <section class="padi-performance-panel" aria-labelledby="padi-test-metrics">
   <h2 class="padi-panel-title" id="padi-test-metrics">Metrik pada data uji</h2>
@@ -57,8 +60,8 @@
     <strong>66,42% ± 1,93</strong> berarti rata-rata 66,42% foto diberi label dengan benar. Angka setelah ± menunjukkan seberapa jauh hasil tiga percobaan berbeda dari rata-ratanya. Angka yang lebih kecil berarti hasilnya lebih konsisten.
   </p>
 
-  <div class="padi-metric-guide">
-    <h3>Arti angka di tabel</h3>
+  <details class="padi-metric-guide">
+    <summary>Arti angka di tabel</summary>
     <p>Kata <strong>makro</strong> berarti setiap kategori dinilai sama penting, termasuk kategori yang jumlah fotonya lebih sedikit.</p>
     <dl>
       <div>
@@ -78,6 +81,6 @@
         <dd>Skor gabungan dari precision dan recall. Nilainya tinggi saat model jarang salah memberi label dan jarang melewatkan foto dari kategori yang seharusnya dikenali.</dd>
       </div>
     </dl>
-  </div>
+  </details>
 
 </section>
